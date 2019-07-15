@@ -12,12 +12,10 @@
 ***
 
 ### Step 1. Prepare Deployment Environment <a name="c-step-1"></a>
-
-- Option A. Start Dev-box contianer as the environment.
 ```bash
 
 # Pull the dev-box image from Docker Hub
-sudo docker pull docker.io/openpai/dev-box:v0.x.y
+sudo docker pull docker.io/openpai/dev-box:v0.13.0
 
 # Run your dev-box
 # Assume the path of custom-hadoop-binary-path in your service-configuration is /pathHadoop,
@@ -32,7 +30,7 @@ sudo docker run -itd \
         --privileged=true \
         --net=host \
         --name=dev-box \
-        docker.io/openpai/dev-box:v0.x.y
+        docker.io/openpai/dev-box:v0.13.0
 
 # Working in your dev-box
 sudo docker exec -it dev-box /bin/bash
@@ -41,50 +39,6 @@ cd /pai
 # Now you are free to configure your cluster and run PAI commands...
 
 ```
-
-- Option B. Install necessary dependency software on your host.
-```bash
-apt-get -y update
-
-apt-get -y install \
-      nano \
-      vim \
-      joe \
-      wget \
-      curl \
-      jq \
-      gawk \
-      psmisc \
-      python \
-      python-yaml \
-      python-jinja2 \
-      python-paramiko \
-      python-urllib3 \
-      python-tz \
-      python-nose \
-      python-prettytable \
-      python-netifaces \
-      python-dev \
-      python-pip \
-      python-mysqldb \
-      openjdk-8-jre \
-      openjdk-8-jdk \
-      openssh-server \
-      openssh-client \
-      git \
-      bash-completion \
-      inotify-tools \
-      rsync \
-      realpath \
-      net-tools
-
-pip install python-etcd docker kubernetes GitPython
-
-# replace version number to latest, like v0.9.5.
-git clone -b v0.x.y https://github.com/Microsoft/pai.git
-```
-
-Note 1: If you wanna manage the cluster in a machine belonging to OpenPAI, please choose Option B. Otherwise, Option A is highly recommended.
 
 ***
 
@@ -132,7 +86,6 @@ cp -r $NV_DRIVER/lib/* $NV_DRIVER/lib64/* /usr/lib/x86_64-linux-gnu/
 cp -r $NV_DRIVER/bin/* /usr/bin/
 ```   
 Then, generate the cluster configuration.
-- Option A. Generate the Cluster Configuration from template
 #### No.1 Write Quick start <a name="Generate"></a>
 An example yaml file is shown below. Note that you should change the IP address of the machine and ssh information accordingly.
 
@@ -173,7 +126,7 @@ cd /pai
 
 # cmd should be executed under pai directory in the dev-box.
 
-python paictl.py config generate -i /pai/deployment/quick-start/quick-start.yaml -o ~/pai-config -f
+python paictl.py config generate -i /the/path/of/quick-start.yaml -o ~/pai-config -f
 ```
 
 ##### (2) update docker tag to release version
@@ -218,13 +171,6 @@ machine-list:
     machine-type: p100-node
 ```
 
-- [Option B. Write your own Cluster Configuration](https://github.com/microsoft/pai/blob/v0.13.0/docs/pai-management/doc/customized-configuration.md)
-
-If this is the first time for you to deploy OpenPAI, Option A is highly recommended.
-
-If you wanna customize the configuration, you could firstly follow the Option A to generate a rough cluster configuration. And then you can follow Option B to customize your configuration according to your requirements.
-
-If you are very familiar with OpenPAI, you could directly write your configuration based on the Option B.
 
 ***
 
@@ -234,8 +180,7 @@ If you are very familiar with OpenPAI, you could directly write your configurati
 ```bash
 cd pai
 
-python paictl.py cluster k8s-bootup \
-  -p ~/pai-config
+python paictl.py cluster k8s-bootup -p ~/pai-config
 ```
 
 The `paictl` tool does the following things:
@@ -260,45 +205,10 @@ Where `<master>` denotes the IP address of the load balancer of Kubernetes maste
 ***
 
 ### Step 4. Update cluster configuration into Kubernetes <a name="c-step-4"></a>
-If your cluster configuration is managed and stored in a host path, you could choose the Option A to update the configuration into the cluster.
-
-If your cluster configuration is managed and stored at a git repo, you could choose the Option B to sync the configuration directly from git repo to cluster.
-
-#### ```Option A. From local disk``` <a name="local_disk"></a>
-```bash
-python paictl.py config push -p /path/to/config/dir [-c ~/.kube/config]
-```
-
-
-#### ```Option B. From an external git repo``` <a name="git_repo"></a>
-
-- First please write an external storage configuration. 
-```YAML
-#################
-#     Git       #
-#################
-
-type: git
-url: url of git code
-branch: branch_name
-path: path_in_repo
-```
-
-Note: You should do it at the first time to update configuraiton from git repo to the cluster. If you have done this steps before, you could skip it.
-
-
-- Then, update this external storage configuration into kubernetes cluster with the following command.
 
 ```bash
-python paictl.py config external-config-update -e external-config-path [ -c ~/.kube/config ]
+python paictl.py config push -p /path/to/config/dir
 ```
-
-- At last, execute the update command following
-
-```
-python paictl.py config push [-c ~/.kube/config]
-```
-
 
 ***
 
@@ -310,9 +220,7 @@ cd pai
 
 # cmd should be executed under /pai directory in the environment.
 
-python paictl.py service start \
-  [ -c ~/.kube/config] \
-  [ -n service-name ]
+python paictl.py service start
 ```
 
 If the `-n` parameter is specified, only the given service, e.g. `rest-server`, `webportal`, `watchdog`, etc., will be deployed. If not, all PAI services will be deployed. In the latter case, the above command does the following things:
