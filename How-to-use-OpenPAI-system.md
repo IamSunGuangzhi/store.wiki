@@ -26,6 +26,37 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 - **jobName** is the name of current job. It must be unique in each user account. A meaningful name helps managing jobs well.
 
 - **image** is the name of your own images or the base environment `harbor.shannonai.com/shannon-train/train:v0.0.2`.  
+```bash
+The environment of harbor.shannonai.com/shannon-train/train:v0.0.2:
+```   
+libname | version
+ :-: | :-:
+cuda | 10.0
+cudnn | 7.6.0
+go | 1.6.2
+python | 3.6.6
+numpy | 1.14.3  
+scipy | 1.1.0
+Tensorflow | 1.10.0
+Keras | 2.1.6
+PyTorch | 0.4.1
+sklearn | 0.20.0
+pandas | 0.23.4
+lightgbm | 2.2.2
+NNI | 0.9
+hadoop | 2.7.2
+hdfs-mount | latest
+spark | 2.4.0
+jupyter core | 4.5.0
+jupyter-notebook | 6.0.0
+qtconsole | 4.5.1
+ipython | 7.6.1
+ipykernel | 5.1.1
+jupyter client | 5.3.1
+nbconvert | 5.5.0
+ipywidgets | 7.5.0
+nbformat | 4.4.0
+traitlets | 4.3.2
 
 - **virtualCluster** Without modification.  
 
