@@ -3,8 +3,8 @@
 
 ### Index
 - [Step 1. login OpenPAI](#c-step-1)
-- [Step 2. submit jobs](#c-step-2)
-- [Step 3. submit nfs jobs](#c-step-3)
+- [Step 2. submit jobs without nfs](#c-step-2)
+- [Step 3. submit jobs with nfs](#c-step-3)
 - [Step 4. view job`s information](#c-step-4)
 
 
@@ -20,7 +20,7 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 
 ***
 
-### Step 2. Submit jobs. <a name="c-step-2"></a>
+### Step 2. Submit jobs without nfs. <a name="c-step-2"></a>
 ##### (1) Click `Submit jobs`
 ##### (2) Input the parameter:
 - **jobName** is the name of current job. It must be unique in each user account. A meaningful name helps managing jobs well.
@@ -50,7 +50,7 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 ![example](https://github.com/IamSunGuangzhi/store/blob/master/submit_jobs.PNG)
 
 ***
-### Step 3. Submit nfs jobs. <a name="c-step-3"></a>
+### Step 3. Submit jobs with nfs. <a name="c-step-3"></a>
 ##### (1) Click `Submit NFS job`
 ##### (2) Input the parameter:
 - **Job Type** is the type of job. you can select Single Task Template、Tensorflow 1.10.0 (Single Task) and Tensorflow 1.10.0 (Distributed).
