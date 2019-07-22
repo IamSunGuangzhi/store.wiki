@@ -1,0 +1,62 @@
+
+## How to use OpenPAI system
+
+### Index
+- [Step 1. login OpenPAI](#c-step-1)
+- [Step 2. submit jobs](#c-step-2)
+- [Step 3. submit nfs jobs](#c-step-3)
+- [Step 4. view jobs` information](#c-step-4)
+
+
+***
+
+### Step 1. Login the OpenPAI system. <a name="c-step-1"></a>
+##### (1) Access the [shannon OpenPAI](http://pai.shannonai.com)
+##### (2) Click `sigin in`
+##### (3) Input the username and password
+```bash
+Note:the username is the name of LDAP. And the password is `username2018!`
+```
+
+***
+
+### Step 2. Submit jobs. <a name="c-step-2"></a>
+##### (1) Click `Submit jobs`
+##### (2) Input the parameter:
+- **jobName** is the name of current job. It must be unique in each user account. A meaningful name helps managing jobs well.
+
+- **image** is the name of your own images or the base envirnment `harbor.shannonai.com/shannon-train/train:v0.0.2`.  
+
+- **virtualCluster** Without modification.  
+
+- **taskRoles** defines different roles in a job.
+
+  For single server jobs, there is only one role in taskRoles.
+
+  For distributed jobs, there may be multiple roles in taskRoles. For example, when TensorFlow is used to running distributed job, it has two roles, including parameter server and worker.
+
+- **taskRoles/name** is the name of task role and it's used in environment variables in distributed jobs.
+
+- **taskRoles/taskNumber** is number of instances of this task role. In single server jobs, it should be 1. In distributed jobs, it depends on how many instances are needed for a task role. For example, if it's 8 in a worker role of TensorFlow. It means there should be 8 Docker containers for the worker role.
+
+- **taskRoles/cpuNumber**, **taskRoles/memoryMB**, **taskRoles/gpuNumber** are easy to understand. They specify corresponding hardware resources including the number of CPU core, MB of memory, and number of GPU.
+
+- **taskRoles/command** is the command to run in this task role. It can be multiple commands, and joint by `&&` like in terminal. 
+
+##### (3) Click `Submit`
+
+`Example`
+![example](https://github.com/IamSunGuangzhi/store/blob/master/submit_jobs.PNG)
+
+***
+### Step 3. Submit nfs jobs. <a name="c-step-3"></a>
+
+
+***
+### Step 4. View jobs`s information <a name="c-step-4"></a>
+##### (1) Click `jobs`
+##### (2) Select the `@Me` of `User`
+##### (3) Click the name of job submitted 
+##### (4) Check the Job config、SSH Indo、Stdout and Stderr
+
+***
