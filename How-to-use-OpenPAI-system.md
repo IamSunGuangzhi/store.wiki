@@ -25,7 +25,7 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 ##### (2) Input the parameter:
 - **jobName** is the name of current job. It must be unique in each user account. A meaningful name helps managing jobs well.
 
-- **image** is the name of your own images or the base envirnment `harbor.shannonai.com/shannon-train/train:v0.0.2`.  
+- **image** is the name of your own images or the base environment `harbor.shannonai.com/shannon-train/train:v0.0.2`.  
 
 - **virtualCluster** Without modification.  
 
@@ -57,7 +57,7 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 
 - **Job Name** is the name of current job. It must be unique in each user account. A meaningful name helps managing jobs well.
 
-- **image** is the name of your own images or the base envirnment `harbor.shannonai.com/shannon-train/train:v0.0.2`.  
+- **image** is the name of your own images or the base environment `harbor.shannonai.com/shannon-train/train:v0.0.2`.  
 
 - **virtualCluster** Without modification.  
 
@@ -65,7 +65,13 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 
 - **Command & Parameter** is the command to run in this task role. It can be multiple commands, and joint by `&&` like in terminal. 
 
-- **Mount Directories** is the mount directories. 
+- **Mount Directories** is the mount directories.   
+
+information | Path on storage server | Path inside container
+ :-: | :-: | :-:
+store the code | /nfs-dir/dev/users/your-username/work | /work
+store the data | /nfs-dir/dev/data/ | /data
+store the logs | /nfs-dir/dev/users/your-username/jobs/your-job-name | /job
 
 ```
 If you want to change the cpuNumber and memoryMB, you should click `Advanced` to change the number 
