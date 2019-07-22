@@ -76,7 +76,7 @@ traitlets | 4.3.2
 
 ##### (3) Click `Submit`
 
-`Example`  
+`Example：`  
 
 ![example](https://github.com/IamSunGuangzhi/store/blob/master/submit_jobs.PNG)
 
@@ -109,7 +109,7 @@ Note：If you want to change the cpuNumber and memoryMB, you should click `Advan
 change the number of cpuNumber and memoryMB. In the end, you should click `Submit`.
 ```
 
-`Example`  
+`Example：`  
 
 ![nfs-example](https://github.com/IamSunGuangzhi/store/blob/master/submit_nfs_jobs.PNG)
 
