@@ -74,9 +74,12 @@ store the data | /nfs-dir/dev/data/ | /data
 store the logs | /nfs-dir/dev/users/your-username/jobs/your-job-name | /job
 
 ```
-If you want to change the cpuNumber and memoryMB, you should click `Advanced` to change the number 
-of cpuNumber and memoryMB. In the end, you should click `Submit`.
+If you want to change the cpuNumber and memoryMB, you should click `Advanced` to 
+change the number of cpuNumber and memoryMB. In the end, you should click `Submit`.
 ```
+
+`Example`
+![nfs-example](https://github.com/IamSunGuangzhi/store/blob/master/submit_nfs_jobs.PNG)
 
 ***
 ### Step 4. View job`s information <a name="c-step-4"></a>
