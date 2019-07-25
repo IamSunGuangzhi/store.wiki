@@ -149,7 +149,7 @@ Note: If you want use your own image, you should click `Custom`. Then you should
 
 - **PAI environment variables** is the environment variables of PAI. You could reference these PAI Environment Variables in command by $envKey.
 
-- **Data** is configured here will be mounted or copied into job container. You could use them with Container Path value below. You can choose the these ways that include `From local (<1G)`, `From http/https source (nfs or nas)`, `From github public repo`, `From PAI HDFS` to mount folder by click `Add data source `.
+- **Data** is configured here will be mounted or copied into job container. You could use them with Container Path value below. You can choose the these ways that include `From local (<1G)`, `From http/https source `, `From github public repo`, `From PAI HDFS` to mount folder by click `Add data source `.
 
 
 ##### (3) Click `Submit`
