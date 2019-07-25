@@ -3,9 +3,8 @@
 
 ### Index
 - [Step 1. login OpenPAI](#c-step-1)
-- [Step 2. submit jobs without nfs](#c-step-2)
-- [Step 3. submit jobs with nfs](#c-step-3)
-- [Step 4. view job`s information](#c-step-4)
+- [Step 2. submit jobs](#c-step-2)
+- [Step 3. view job`s information](#c-step-3)
 
 
 ***
@@ -20,7 +19,7 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 
 ***
 
-### Step 2. Submit jobs without nfs. <a name="c-step-2"></a>
+### Step 2. Submit jobs. <a name="c-step-2"></a>
 ##### (1) Click `Submit jobs`
 ##### (2) Input the parameter:
 - **jobName** is the name of current job. It must be unique in each user account. A meaningful name helps managing jobs well.
@@ -81,40 +80,7 @@ traitlets | 4.3.2
 ![example](https://github.com/IamSunGuangzhi/store/blob/master/submit_jobs.PNG)
 
 ***
-### Step 3. Submit jobs with nfs. <a name="c-step-3"></a>
-##### (1) Click `Submit NFS job`
-##### (2) Input the parameter:
-- **Job Type** is the type of job. you can select Single Task Template、Tensorflow 1.10.0 (Single Task) and Tensorflow 1.10.0 (Distributed).
-
-- **Job Name** is the name of current job. It must be unique in each user account. A meaningful name helps managing jobs well.
-
-- **image** is the name of your own images or the base environment `harbor.shannonai.com/shannon-train/train:v0.0.2`.  
-
-- **virtualCluster** Without modification.  
-
-- **GPU Number** is the GPU number of job. 
-
-- **Command & Parameter** is the command to run in this task role. It can be multiple commands, and joint by `&&` like in terminal. 
-
-- **Mount Directories** is the mount directories.   
-
-information | Path on storage server | Path inside container
- :-: | :-: | :-:
-store the code | /nfs-dir/dev/users/your-username/work | /work
-store the data | /nfs-dir/dev/data/ | /data
-store the logs | /nfs-dir/dev/users/your-username/jobs/your-job-name | /job
-
-```
-Note：If you want to change the cpuNumber and memoryMB, you should click `Advanced` to 
-change the number of cpuNumber and memoryMB. In the end, you should click `Submit`.
-```
-
-`Example：`  
-
-![nfs-example](https://github.com/IamSunGuangzhi/store/blob/master/submit_nfs_jobs.PNG)
-
-***
-### Step 4. View job`s information <a name="c-step-4"></a>
+### Step 3. View job`s information <a name="c-step-3"></a>
 ##### (1) Click `jobs`
 ##### (2) Select the `@Me` of `User`
 ##### (3) Click the name of job submitted 
