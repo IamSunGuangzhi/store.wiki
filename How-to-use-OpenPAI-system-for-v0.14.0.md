@@ -139,7 +139,7 @@ python | 3.6
 
 
 
-Note: If you want use your own image, you should click `Custom`. Then you should input the docker image`s url and `Auth`.
+Note: If you want use your own image, you should click `Custom`. Then you should input the docker image\`s url and `Auth`.
 
 ***
 
@@ -149,14 +149,14 @@ Note: If you want use your own image, you should click `Custom`. Then you should
 
 - **PAI environment variables** is the environment variables of PAI. You could reference these PAI Environment Variables in command by $envKey.
 
-- **Data** is configured here will be mounted or copied into job container. You could use them with Container Path value below. You can choose the these ways that include `From local (<1G), From http/https source (nfs or nas), From github public repo, From PAI HDFS` to mount folder by click `Add data source `.
+- **Data** is configured here will be mounted or copied into job container. You could use them with Container Path value below. You can choose the these ways that include `From local (<1G)`, `From http/https source (nfs or nas)`, `From github public repo`, `From PAI HDFS` to mount folder by click `Add data source `.
 
 
 ##### (3) Click `Submit`
 
 `Example：`  
 
-![example](https://github.com/IamSunGuangzhi/store/blob/master/submit_jobs.PNG)
+![example](https://github.com/IamSunGuangzhi/store/blob/master/14submit_job.PNG)
 
 ***
 ### Step 3. View job`s information <a name="c-step-3"></a>
