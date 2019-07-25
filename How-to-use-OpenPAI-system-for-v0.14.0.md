@@ -44,7 +44,7 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 
 - **Docker image** is the name of your own images. The default image is harbor.shannonai.com/shannon-train/train:v0.0.2.
 ```bash
-desc: tensorflow+python3.6 with gpu, cuda 10.0, pytorch 
+desc: harbor.shannonai.com/shannon-train/train
 image: harbor.shannonai.com/shannon-train/train:v0.0.2
 ```   
 libname | version
@@ -149,7 +149,7 @@ Note: If you want use your own image, you should click `Custom`. Then you should
 
 - **PAI environment variables** is the environment variables of PAI. You could reference these PAI Environment Variables in command by $envKey.
 
-- **Data** is configured here will be mounted or copied into job container. You could use them with Container Path value below. You can choose the these ways that include `From local (<1G)`, `From http/https source `, `From github public repo`, `From PAI HDFS` to mount folder by click `Add data source `.
+- **Data** is configured here will be mounted or copied into job container. You could use them with Container Path value below. You can choose the these ways that include `From nfs`, `From local (<1G)`, `From http/https source `, `From github public repo`, `From PAI HDFS` to mount folder by click `Add data source `.
 
 
 ##### (3) Click `Submit`
