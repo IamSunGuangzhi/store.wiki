@@ -24,9 +24,28 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 ##### (2) Input the parameter:
 - **jobName** is the name of current job. It must be unique in each user account. A meaningful name helps managing jobs well.
 
-- **image** is the name of your own images or the base environment `harbor.shannonai.com/shannon-train/train:v0.0.2`.  
+- **virtualCluster** Without modification.  
+
+***
+
+- **taskRoles** defines different roles in a job.
+
+  For single server jobs, there is only one role in taskRoles.
+
+  For distributed jobs, there may be multiple roles in taskRoles. For example, when TensorFlow is used to running distributed job, it has two roles, including parameter server and worker.
+
+- **task role name** is the name of task role and it's used in environment variables in distributed jobs.
+
+- **Command** is the command to run in this task role. It can be multiple commands, and joint by `&&` like in terminal. 
+
+- **instanes** is number of instances of this task role. In single server jobs, it should be 1. In distributed jobs, it depends on how many instances are needed for a task role. For example, if it's 8 in a worker role of TensorFlow. It means there should be 8 Docker containers for the worker role.
+
+- **Resources per instance/GPU count**, **Resources per instance/CPU vcore count**, **Resources per instance/Memory (MB)** are easy to understand. They specify corresponding hardware resources including the number of number of GPU, CPU core, and MB of memory.
+
+- **Docker image** is the name of your own images. The default image is harbor.shannonai.com/shannon-train/train:v0.0.2.
 ```bash
-The environment of harbor.shannonai.com/shannon-train/train:v0.0.2:
+desc: tensorflow+python3.6 with gpu, cuda 10.0, pytorch 
+image: harbor.shannonai.com/shannon-train/train:v0.0.2
 ```   
 libname | version
  :-: | :-:
@@ -57,21 +76,81 @@ ipywidgets | 7.5.0
 nbformat | 4.4.0
 traitlets | 4.3.2
 
-- **virtualCluster** Without modification.  
+```bash
+desc: tensorflow+python3.6 with gpu, cuda 9.0 
+image: ufoym/deepo:tensorflow-py36-cu90
+```   
+libname | version
+ :-: | :-:
+cuda | 9.0
+Tensorflow | latest 
+python | 3.6
 
-- **taskRoles** defines different roles in a job.
 
-  For single server jobs, there is only one role in taskRoles.
+```bash
+desc: tensorflow+python3.6 with cpu 
+image: ufoym/deepo:tensorflow-py36-cpu
+```   
+libname | version
+ :-: | :-:
+Tensorflow | latest 
+python | 3.6
 
-  For distributed jobs, there may be multiple roles in taskRoles. For example, when TensorFlow is used to running distributed job, it has two roles, including parameter server and worker.
+```bash
+desc: tensorflow+python2.7 with gpu, cuda 9.0 
+image: ufoym/deepo:tensorflow-py27-cu90
+```   
+libname | version
+ :-: | :-:
+cuda | 9.0
+Tensorflow | latest 
+python | 2.7
 
-- **taskRoles/name** is the name of task role and it's used in environment variables in distributed jobs.
 
-- **taskRoles/taskNumber** is number of instances of this task role. In single server jobs, it should be 1. In distributed jobs, it depends on how many instances are needed for a task role. For example, if it's 8 in a worker role of TensorFlow. It means there should be 8 Docker containers for the worker role.
+```bash
+desc: tensorflow+python2.7 with cpu 
+image: ufoym/deepo:tensorflow-py27-cpu
+```   
+libname | version
+ :-: | :-:
+Tensorflow | latest 
+python | 2.7
 
-- **taskRoles/cpuNumber**, **taskRoles/memoryMB**, **taskRoles/gpuNumber** are easy to understand. They specify corresponding hardware resources including the number of CPU core, MB of memory, and number of GPU.
 
-- **taskRoles/command** is the command to run in this task role. It can be multiple commands, and joint by `&&` like in terminal. 
+```bash
+desc: pytorch+python3.6 with gpu, cuda 9.0 
+image: ufoym/deepo:pytorch-py36-cu90
+```   
+libname | version
+ :-: | :-:
+cuda | 9.0
+Pytorch | latest 
+python | 3.6
+
+
+```bash
+desc: pytorch+python3.6 with cpu 
+image: ufoym/deepo:pytorch-py36-cpu
+```   
+libname | version
+ :-: | :-:
+Pytorch | latest 
+python | 3.6
+
+
+
+Note: If you want use your own image, you should click `Custom`. Then you should input the docker image`s url and `Auth`.
+
+***
+
+- **Parameters** is the parameters of Command. You could reference your parameters in command by <% $parameters.paramKey %>.
+
+- **Secrets** is a special type of parameter which will be masked after submission. You could reference these secrets in command by <% $secrets.secretKey %>.
+
+- **PAI environment variables** is the environment variables of PAI. You could reference these PAI Environment Variables in command by $envKey.
+
+- **Data** is configured here will be mounted or copied into job container. You could use them with Container Path value below. You can choose the these ways that include `From local (<1G), From http/https source (nfs or nas), From github public repo, From PAI HDFS` to mount folder by click `Add data source `.
+
 
 ##### (3) Click `Submit`
 
