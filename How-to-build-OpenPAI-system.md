@@ -177,7 +177,7 @@ machine-list:
     hostname: "$hostname"
     k8s-role: "worker"
     machine-type: "GENERIC"
-    nodename: "192.168.1.11"
+    nodename: "192.168.1.12"
     pai-worker: "true"
     password: "$passwd!"
     ssh-port: "22" 
