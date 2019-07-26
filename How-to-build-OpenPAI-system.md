@@ -7,7 +7,6 @@
 - [Step 3. Deploy Kubernetes](#c-step-3)
 - [Step 4. Update cluster configuration into Kubernetes](#c-step-4)
 - [Step 5. Start all OpenPAI services](#c-step-5)
-- [Appendix. Validate deployment](#appendix)
 
 ***
 
@@ -15,7 +14,7 @@
 ```bash
 
 # Pull the dev-box image from Docker Hub
-sudo docker pull docker.io/openpai/dev-box:v0.13.0
+sudo docker pull docker.io/openpai/dev-box:v0.14.0
 
 # Run your dev-box
 # Assume the path of custom-hadoop-binary-path in your service-configuration is /pathHadoop,
@@ -30,7 +29,7 @@ sudo docker run -itd \
         --privileged=true \
         --net=host \
         --name=dev-box \
-        docker.io/openpai/dev-box:v0.13.0
+        docker.io/openpai/dev-box:v0.14.0
 
 # Working in your dev-box
 sudo docker exec -it dev-box /bin/bash
@@ -197,10 +196,10 @@ The `paictl` tool does the following things:
 After this step, the system maintainer can check the status of Kubernetes by accessing Kubernetes Dashboard:
 
 ```
-http://<master>:9090
+http://<master-ip>:9090
 ```
 
-Where `<master>` denotes the IP address of the load balancer of Kubernetes master nodes. When there is only one master node and a load balancer is not used, it is usually the IP address of the master node itself.
+Where `<master-ip>` denotes the IP address of the load balancer of Kubernetes master nodes. When there is only one master node and a load balancer is not used, it is usually the IP address of the master node itself.
 
 ***
 
@@ -233,14 +232,6 @@ If the `-n` parameter is specified, only the given service, e.g. `rest-server`, 
 After this step, the system maintainer can check the status of OpenPAI services by accessing OpenPAI kubernetes web portal:
 
 ```bash
-http://<master>:9090/#!/pod?namespace=default
+http://<master-ip>:9090/#!/pod?namespace=default
 ```
 
-
-***
-
-### Appendix. Validate deployment <a name="appendix"></a>
-
-- [A Guide to validate deployment](https://github.com/microsoft/pai/blob/v0.13.0/docs/pai-management/doc/validate-deployment.md)
-
-***
