@@ -167,9 +167,10 @@ Container path | nfs address | submit
 /log | 172.22.22.64:/data/nfs/your-username/log | &radic;
 /result | 172.22.22.64:/data/nfs/your-username/result | &radic;
 ```bash
-Then, you can use these path(/code;/data;/log;/result) to obtain your coded file, obtain your data, save your logs and save the result of model in Command.
+Then, you can use these path(/code;/data;/log;/result) to obtain your coded file, 
+obtain your data, save your logs and save the result of model in Command.
 ```
-`Example：`  
+`Example of using the path: /data`  
 
 ![example](https://github.com/IamSunGuangzhi/store/blob/master/14submit_job.PNG)
 
