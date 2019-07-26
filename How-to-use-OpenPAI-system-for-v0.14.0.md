@@ -181,6 +181,6 @@ obtain your data, save your logs and save the result of model in Command.
 ##### (1) Click `jobs`
 ##### (2) Select the `@Me` of `User`
 ##### (3) Click the name of job submitted 
-##### (4) Check the information of Job config、SSH Indo、Stdout and Stderr
+##### (4) Check the information of Job config、SSH Info、Stdout log and Stderr log
 
 ***
