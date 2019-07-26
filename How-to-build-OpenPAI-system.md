@@ -95,7 +95,6 @@ An example yaml file is shown below. Note that you should change the IP address 
 machines:
   - 192.168.1.11
   - 192.168.1.12
-  - 192.168.1.13
 
 # (Required) Log-in info of all machines. System administrator should guarantee
 # that the username/password pair or username/key-filename is valid and has sudo privilege.
@@ -144,30 +143,45 @@ Quick start will generate node with 1 gpu with type generic, this may not suit y
 
 ```YAML
 machine-sku:
-  k80-node:
-    mem: 40G
+  GENERIC:
+    mem: 64
     gpu:
-      type: Tesla K80
+      type: generic
       count: 4
     cpu:
-      vcore: 24
+      vcore: 16
     os: ubuntu16.04
-  p100-node:
-    mem: 20G
-    gpu:
-      type: Tesla P100
-      count: 2
+  MASTER:
+    mem: 64
     cpu:
-      vcore: 24
+      vcore: 16
     os: ubuntu16.04
 
 machine-list:
-  - hostname: xxx
-    hostip: yyy
-    machine-type: k80-node
-  - hostname: xxx
-    hostip: yyy
-    machine-type: p100-node
+  - dashboard: "true"
+    docker-data: "/var/lib/docker"
+    etcdid: "etcdid1"
+    hostip: "192.168.1.11"
+    hostname: "$hostname"
+    k8s-role: "master"
+    machine-type: "MASTER"
+    nodename: "192.168.1.11"
+    pai-master: "true"
+    password: "$passwd"
+    ssh-port: "22"
+    username: "$username"
+    zkid: "1"
+    
+  - docker-data: "/var/lib/docker"
+    hostip: "192.168.1.12"
+    hostname: "$hostname"
+    k8s-role: "worker"
+    machine-type: "GENERIC"
+    nodename: "192.168.1.11"
+    pai-worker: "true"
+    password: "$passwd!"
+    ssh-port: "22" 
+    username: "$username"
 ```
 
 
