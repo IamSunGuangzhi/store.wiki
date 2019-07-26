@@ -155,7 +155,7 @@ For example(NFS):
 No1. You should mkdir /data/nfs/your-username/code, /data/nfs/your-username/data, /data/nfs/your-username/log 
      and /data/nfs/your-username/result in your nfs server(ex:172.22.22.64:/data/nfs).
 No2. Copy your coded file and dataset to floder: /data/nfs/your-username/code, /data/nfs/your-username/data.
-No3. You can choose `From nfs` to mount folder by click `Add data source `.Input these Parameters:
+No3. You can choose `From nfs` to mount folder by click `Add data source `. Input these Parameters:
 ```
 Container path | nfs address | submit
  :-: | :-: | :-:
@@ -164,7 +164,7 @@ Container path | nfs address | submit
 /log | 172.22.22.64:/data/nfs/your-username/log | &radic;
 /result | 172.22.22.64:/data/nfs/your-username/result | &radic;
 ```bash
-Then, you can use these path(/code;/data;/log;/result) in Command.
+Then, you can use these path(/code;/data;/log;/result) to obtain your coded file, obtain your data, save your logs and save the result of model in Command.
 ```
 `Example：`  
 
