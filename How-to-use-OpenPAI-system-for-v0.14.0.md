@@ -11,7 +11,7 @@
 
 ### Step 1. Login the OpenPAI system. <a name="c-step-1"></a>
 ##### (1) Access the [shannon OpenPAI](http://pai.shannonai.com)
-##### (2) Click `sigin in`
+##### (2) Click `Sigin in`
 ##### (3) Input the username and password
 ```bash
 Note:the username is the name of LDAP. And the password is `username2018!`
@@ -20,7 +20,7 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 ***
 
 ### Step 2. Submit jobs. <a name="c-step-2"></a>
-##### (1) Click `Submit jobs`
+##### (1) Click `Submit job`
 ##### (2) Input the parameter:
 - **jobName** is the name of current job. It must be unique in each user account. A meaningful name helps managing jobs well.
 
@@ -36,7 +36,7 @@ Note:the username is the name of LDAP. And the password is `username2018!`
 
 - **task role name** is the name of task role and it's used in environment variables in distributed jobs.
 
-- **Command** is the command to run in this task role. It can be multiple commands, and joint by `&&` like in terminal. 
+- **Command** is the command to run in this task role. It can be multiple commands. 
 
 - **instanes** is number of instances of this task role. In single server jobs, it should be 1. In distributed jobs, it depends on how many instances are needed for a task role. For example, if it's 8 in a worker role of TensorFlow. It means there should be 8 Docker containers for the worker role.
 
