@@ -106,10 +106,10 @@ Array对象——>Matrix对象：.matrix()函数
 ```
 matrix.row(i): 矩阵第i行
 matrix.col(j): 矩阵第j列
-- 角相关操作:   
+- 角相关操作:      
 
+ operater |	dynamic-size block |	fixed_size block    
  :-: | :-: | :-:   
- operater |	dynamic-size block |	fixed_size block   
  左上角 |	matrix.topLeftCorner(p,q) |	matrix.topLeftCorner<p,q>()
  左下角 | matrix.bottomLeftCorner(p,q) |	matrix.bottomLeftCorner<p,q>()
  右上角 |	matrix.topRightCorner(p,q) |	matrix.topRightCorner<p,q>()
@@ -121,8 +121,8 @@ matrix.col(j): 矩阵第j列
 
 - Vector的块操作:   
 
+operater | dynamic_size block | fixed_size block   
  :-: | :-: | :-:  
-operater | dynamic_size block | fixed_size block
 前n个 | vector.head(n) | vector.head<n>()
 后n个 | vector.tail(n) | vector.tail<n>()
 从i开始的n个元素 | vector.segment(i,n) | vector.segment<n>(i)
@@ -223,8 +223,9 @@ mat << 1,2,3, 4,5,6, 7,8,9;
 mat.bottomRightCorner(2,2) = mat.topLeftCorner(2,2).eval();
 ```
 - 原地操作的一类函数：
+
+普通函数 | inplace函数   
  :-: | :-:   
-普通函数 | inplace函数
 MatrixBase::adjoint() | MatrixBase::adjointInPlace()
 DenseBase::reverse() | DenseBase::reverseInPlace()
 LDLT::solve() | LDLT::solveInPlace()
