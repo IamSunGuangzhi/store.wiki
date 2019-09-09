@@ -237,7 +237,14 @@ DenseBase::transpose() | DenseBase::transposeInPlace()
 混淆出现时，可以使用eval()和xxxInPlace()函数解决   
 
 ### 并行(numpy实现方法介绍)
-
+```c++
+omp_set_nested(true): 
+omp_set_num_threads(2); 
+#pragma omp parallel
+{
+LU_with_Eigen(M); 
+}
+```
 
 ### +opencv
 
