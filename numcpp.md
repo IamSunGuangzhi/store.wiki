@@ -1,4 +1,4 @@
-# How to use numcpp
+# How to use NumCpp
 NumCpp：Python NumPy库的一个Templatized Header Only C ++实现   
 NumCpp 是一个高性能的数学计算 C++ 库，它提供了一个简单的 Numpy/Matlab 类似的接口。   
 NumCpp中的主要数据结构是NdArray。它本质上是一个 2D 数组类，一维数组实现为1xN数组。还有一个DataCube类作为便利容器提供，用于存储2D数组NdArray，但它通过简单容器的用途有限。   
