@@ -238,6 +238,7 @@ DenseBase::transpose() | DenseBase::transposeInPlace()
 
 ### 并行(numpy实现方法介绍)
 ```c++
+Eigen::initParallel();
 omp_set_nested(true): 
 omp_set_num_threads(2); 
 #pragma omp parallel
@@ -245,9 +246,43 @@ omp_set_num_threads(2);
 LU_with_Eigen(M); 
 }
 ```
+使用多线程方法：
+```c++
+OMP_NUM_THREADS=n ./my_program
+omp_set_num_threads(n);
+Eigen::setNbThreads(n);
+```
 
 ### +opencv
+cv::eigen2cv和cv::cv2eigen,需要头文件：#include<opencv2/core/eigen.hpp>
+```c++
 
+#include <Eigen/Dense>
+#include <iostream>
+#include <opencv2/core/eigen.hpp>
+#include <opencv2/opencv.hpp>
+ 
+using namespace std;
+using namespace cv;
+using namespace Eigen;
+ 
+void main()
+{
+        //mat 转换 Matrix
+	Mat img = imread("jasen.jpg",CV_LOAD_IMAGE_GRAYSCALE);
+	int row = img.rows;
+	int col = img.cols;
+	MatrixXd m(row, col);
+	cv2eigen(img,m);
 
+        //Matrix 转换 mat
+        Mat img;
+	Matrix<int,100,100> m ;
+	m.fill(255);
+	eigen2cv(m, img);
+	return;
+}
+```
 
 ### +nlp
+NULL
