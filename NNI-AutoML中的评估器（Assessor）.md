@@ -38,14 +38,27 @@ Curve Fitting Assessor 是一个 LPA (learning, predicting, assessing，即学�
 
 ##### 使用样例
 ```yaml
-# config.yml
 assessor:
     builtinAssessorName: Curvefitting
     classArgs:
+      # (必须) epoch 的总数。
+      # 需要此数据来决定需要预测的点。
       epoch_num: 20
+      # (可选) 选项: maximize, minimize
+      *  optimize_mode 的默认值是 maximize
       optimize_mode: maximize
+      # (可选) 为了节约计算资源，在收到了 start_step 个中间结果后，才开始预测。
+      # start_step 的默认值是 6。
       start_step: 6
+      # (可选) 决定是否提前终止的阈值。
+      # 例如，如果 threshold = 0.95, optimize_mode = maximize，最好的历史结果是 0.9，那么会在 Trial 的预测值低于 0.95 * 0.9 = 0.855 时停止。
+      * 阈值的默认值是 0.95。
+      # 注意：如果选择了 minimize 模式，要让 threshold >= 1.0 (如 threshold=1.1)
       threshold: 0.95
+      # (可选) gap 是两次评估之间的间隔次数。
+      # 例如：如果 gap = 2, start_step = 6，就会评估第 6, 8, 10, 12... 个中间结果。
+      * gap 的默认值是 1。
+      gap: 1
 ```
 
 ### 自定义Assessor: Average Stop Assessor   
