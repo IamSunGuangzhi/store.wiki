@@ -1,2 +1,8 @@
 ### NNI使用私有镜像提交任务：
 https://github.com/microsoft/pai/blob/2ea69b45faa018662bc164ed7733f6fdbb4c42b3/docs/faq.md#q-how-to-use-private-docker-registry-job-image-when-submitting-an-openpai-job
+
+### NNI部分API
+https://github.com/microsoft/nni/blob/7c4bc33be237e7fc8f4bc7cd63ab3f51c22db1b0/tools/nni_cmd/url_utils.py
+
+### NNI提交任务
+https://github.com/microsoft/nni/blob/0b7d62601d5c06193f164237570d5238034b9639/tools/nni_cmd/launcher.py#L360
